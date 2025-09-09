@@ -23,18 +23,9 @@ body {
   align-items: center;
 }
 
+/* Main App Layout */
 .app-frame {
-  display: grid;
-  grid-template:
-    "sidebar header dates" auto
-    "sidebar dash dash" auto
-    "sidebar artists songs" 1fr
-    "sidebar albums genres" 1fr
-    "sidebar albums misc" auto /
-    20vmin 1fr 1fr; 
-  gap: 2vmin;
-  justify-self: center;
-  align-self: center;
+  display: flex;
   height: 90vmin;
   width: 90vmin;
   background-color: #1C1C1E;
@@ -44,13 +35,12 @@ body {
 }
 
 .side-bar {
-  grid-area: sidebar;
+  width: 20vmin;
   display: flex;
   flex-direction: column;
   align-items: center;
   background-color: #CF0B2E;
   border-radius: 22px 0 0 22px;
-  margin: 0;
   padding-top: 8vmin;
 }
 
@@ -63,7 +53,7 @@ body {
   padding: 0 1.5vmin;
 }
 
-.side-bar button {
+.nav-btn {
   background-color: transparent;
   border: none;
   cursor: pointer;
@@ -77,21 +67,55 @@ body {
   font-weight: 500;
 }
 
-.side-bar button:hover {
+.nav-btn:hover {
   background-color: #940a24;
   transform: translateY(1px);
 }
 
-.selected {
+.nav-btn.selected {
   background-color: #940a24 !important;
   font-weight: 600;
+}
+
+.main-content {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.view-content {
+  width: 100%;
+  height: 100%;
+  padding: 2vmin;
+  overflow-y: auto;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: opacity 0.3s ease;
+}
+
+.view-content.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Dashboard View Styles (keeping original) */
+.dashboard-grid {
+  display: grid;
+  grid-template:
+    "header header dates" auto
+    "dash dash dash" auto
+    "artists songs albums" 1fr
+    "genres genres misc" auto /
+    1fr 1fr 1fr; 
+  gap: 2vmin;
+  height: calc(100% - 4vmin);
 }
 
 .heads {
   grid-area: header;
   display: flex;
   align-items: center;
-  padding-left: 2vmin;
   margin: 0;
 }
 
@@ -99,6 +123,7 @@ body {
   font-weight: 400;
   margin: 0;
   font-size: 1.8rem;
+  color: #fff;
 }
 
 .dates-bar {
@@ -108,7 +133,6 @@ body {
   align-items: center;
   background-color: #CF0B2E;
   border-radius: 6px;
-  margin-right: 2vmin;
   margin-top: 1vmin;
 }
 
@@ -134,7 +158,6 @@ body {
   align-items: center;
   background-color: #252626;
   border-radius: 10px;
-  margin: 0 2vmin 0 0;
   padding: 2vmin 1vmin;
 }
 
@@ -184,50 +207,37 @@ body {
   max-height: 3rem;
 }
 
-.artist-card {
-  grid-area: artists;
+/* Card Styles */
+.artist-card, .songs-card, .albums-card, .genre-card, .misc-card {
   background-color: #252626;
   border-radius: 10px;
-  margin-right: 1vmin;
   display: flex;
   flex-direction: column;
   overflow: hidden;
 }
 
-.a-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.5vmin 0 1vmin 0;
-  border-bottom: 1px solid #404040;
-}
-
-.a-card-name {
-  font-size: 1rem;
-  font-weight: 600;
-  color: #fff;
-}
-
-.artist-list {
-  flex: 1;
-  padding: 1.5vmin 2vmin;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 1.2vmin;
+.artist-card {
+  grid-area: artists;
 }
 
 .songs-card {
   grid-area: songs;
-  background-color: #252626;
-  border-radius: 10px;
-  margin-right: 2vmin;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
 }
 
-.s-card-top {
+.albums-card {
+  grid-area: albums;
+}
+
+.genre-card {
+  grid-area: genres;
+  margin-right: 2vmin;
+}
+
+.misc-card {
+  grid-area: misc;
+}
+
+.a-card-top, .s-card-top, .al-card-top, .g-card-top {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -235,43 +245,19 @@ body {
   border-bottom: 1px solid #404040;
 }
 
-.s-card-name {
+.a-card-name, .s-card-name, .al-card-name, .g-card-name {
   font-size: 1rem;
   font-weight: 600;
   color: #fff;
 }
 
-.song-list {
+.artist-list, .song-list {
   flex: 1;
   padding: 1.5vmin 2vmin;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 1.2vmin;
-}
-
-.albums-card {
-  grid-area: albums;
-  background-color: #252626;
-  border-radius: 10px;
-  margin-right: 1vmin;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-.al-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.5vmin 0 1vmin 0;
-  border-bottom: 1px solid #404040;
-}
-
-.al-card-name {
-  font-size: 1rem;
-  font-weight: 600;
-  color: #fff;
 }
 
 .library-stats {
@@ -299,30 +285,6 @@ body {
 .stat-label {
   color: #909090;
   font-size: 1rem;
-}
-
-.genre-card {
-  grid-area: genres;
-  background-color: #252626;
-  border-radius: 10px;
-  margin-right: 2vmin;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-.g-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.5vmin 0 1vmin 0;
-  border-bottom: 1px solid #404040;
-}
-
-.g-card-name {
-  font-size: 1rem;
-  font-weight: 600;
-  color: #fff;
 }
 
 .genre-list {
@@ -370,23 +332,13 @@ body {
   transition: width 0.3s ease;
 }
 
-.misc-card {
-  grid-area: misc;
-  background-color: #252626;
-  border-radius: 10px;
-  margin-right: 2vmin;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1vmin;
-}
-
 .controls {
   display: flex;
   flex-direction: column;
   gap: 1vmin;
   align-items: center;
   width: 100%;
+  padding: 1vmin;
 }
 
 .controls button {
@@ -442,12 +394,665 @@ body {
   text-align: right;
 }
 
-.loading {
+/* PHASE 4 & 5: ADVANCED ANALYTICS STYLES */
+
+/* Analytics View */
+.analytics-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2vmin;
+  padding-bottom: 1vmin;
+  border-bottom: 1px solid #404040;
+}
+
+.analytics-header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  color: #fff;
+}
+
+.insight-summary {
+  display: flex;
+  gap: 3vmin;
+}
+
+.insight-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.insight-number {
+  color: #E92B4D;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.insight-label {
+  color: #909090;
+  font-size: 0.8rem;
+}
+
+.analytics-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 2vmin;
+  height: calc(100% - 8vmin);
+}
+
+.heatmap-card {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  background-color: #252626;
+  border-radius: 10px;
+  padding: 2vmin;
+  overflow: hidden;
+}
+
+.mood-card, .skip-card {
+  background-color: #252626;
+  border-radius: 10px;
+  padding: 2vmin;
+  overflow: hidden;
+}
+
+.card-header h3 {
+  margin: 0 0 0.5vmin 0;
+  color: #fff;
+  font-size: 1.2rem;
+}
+
+.card-header p {
+  margin: 0 0 2vmin 0;
+  color: #909090;
+  font-size: 0.8rem;
+}
+
+/* Heatmap Styles */
+.heatmap-container {
+  height: calc(100% - 4vmin);
+  display: flex;
+  flex-direction: column;
+}
+
+.heatmap-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1vmin;
+  margin-bottom: 2vmin;
+  font-size: 0.7rem;
+  color: #909090;
+}
+
+.legend-scale {
+  display: flex;
+  gap: 0.2vmin;
+}
+
+.legend-color {
+  width: 0.8vmin;
+  height: 0.8vmin;
+  border-radius: 1px;
+}
+
+.heatmap-grid {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5vmin;
+}
+
+.time-labels {
+  display: grid;
+  grid-template-columns: 3vmin repeat(24, 1fr);
+  gap: 0.2vmin;
+  margin-bottom: 0.5vmin;
+}
+
+.time-label {
+  font-size: 0.6rem;
+  color: #666;
+  text-align: center;
+}
+
+.heatmap-rows {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2vmin;
+}
+
+.heatmap-row {
+  display: grid;
+  grid-template-columns: 3vmin 1fr;
+  gap: 0.5vmin;
+  align-items: center;
+}
+
+.day-label {
+  font-size: 0.6rem;
+  color: #666;
+  text-align: right;
+}
+
+.day-cells {
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  gap: 0.2vmin;
+}
+
+.heatmap-cell {
+  aspect-ratio: 1;
+  background-color: #404040;
+  border-radius: 1px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.heatmap-cell:hover {
+  transform: scale(1.2);
+  z-index: 1;
+}
+
+/* Mood Analysis Styles */
+.mood-analysis {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5vmin;
+  height: calc(100% - 4vmin);
+  overflow-y: auto;
+}
+
+.mood-item {
+  background-color: #1C1C1E;
+  border-radius: 8px;
+  padding: 1.5vmin;
+}
+
+.mood-time {
+  color: #E92B4D;
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 1vmin;
+}
+
+.mood-indicators {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8vmin;
+}
+
+.mood-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5vmin;
+  font-size: 0.8rem;
+  padding: 0.5vmin;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.energy-high { color: #ff6b6b; }
+.energy-medium { color: #4ecdc4; }
+.energy-low { color: #45b7d1; }
+.valence-positive { color: #96ceb4; }
+.valence-neutral { color: #ffeaa7; }
+.valence-negative { color: #dda0dd; }
+.tempo-fast { color: #fd79a8; }
+.tempo-moderate { color: #fdcb6e; }
+.tempo-slow { color: #6c5ce7; }
+
+/* Skip Analysis Styles */
+.skip-list {
+  height: calc(100% - 4vmin);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1vmin;
+}
+
+.skip-item {
+  display: flex;
+  align-items: center;
+  gap: 1vmin;
+  background-color: #1C1C1E;
+  border-radius: 6px;
+  padding: 1vmin;
+}
+
+.skip-position {
+  color: #666;
+  font-weight: 500;
+  min-width: 1.5vmin;
+}
+
+.skip-info {
+  flex: 1;
+}
+
+.skip-track {
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.skip-artist {
+  color: #909090;
+  font-size: 0.7rem;
+}
+
+.skip-stats {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2vmin;
+}
+
+.skip-rate {
+  color: #E92B4D;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.skip-count {
+  color: #666;
+  font-size: 0.6rem;
+}
+
+/* Discovery View */
+.discover-header {
+  margin-bottom: 2vmin;
+  padding-bottom: 1vmin;
+  border-bottom: 1px solid #404040;
+}
+
+.discover-header h1 {
+  margin: 0 0 1vmin 0;
+  font-size: 1.8rem;
+  color: #fff;
+}
+
+.discovery-summary {
+  display: flex;
+  gap: 4vmin;
+  margin-top: 1vmin;
+}
+
+.discovery-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.discovery-number {
+  color: #E92B4D;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.discovery-trend {
+  color: #E92B4D;
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.discovery-label {
+  color: #909090;
+  font-size: 0.8rem;
+}
+
+.discovery-insights {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2vmin;
+  margin-top: 2vmin;
+}
+
+.insight-card, .recommendation-card {
+  background-color: #252626;
+  border-radius: 10px;
+  padding: 2vmin;
+}
+
+.insight-card h3, .recommendation-card h3 {
+  margin: 0 0 1vmin 0;
+  color: #fff;
+  font-size: 1.1rem;
+}
+
+.insight-card p {
+  color: #909090;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.recommendations {
+  display: flex;
+  flex-direction: column;
+  gap: 1vmin;
+}
+
+.recommendation-item {
+  background-color: #1C1C1E;
+  border-radius: 6px;
+  padding: 1vmin;
+  color: #fff;
+  font-size: 0.8rem;
+  border-left: 3px solid #E92B4D;
+}
+
+/* Patterns View */
+.patterns-header {
+  margin-bottom: 2vmin;
+  padding-bottom: 1vmin;
+  border-bottom: 1px solid #404040;
+}
+
+.patterns-header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  color: #fff;
+}
+
+.patterns-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2vmin;
+  height: calc(100% - 6vmin);
+}
+
+.time-patterns-card, .streak-card {
+  background-color: #252626;
+  border-radius: 10px;
+  padding: 2vmin;
+  overflow: hidden;
+}
+
+.time-charts {
+  height: calc(100% - 4vmin);
+  display: flex;
+  flex-direction: column;
+  gap: 2vmin;
+}
+
+.chart-section {
+  flex: 1;
+}
+
+.chart-section h4 {
+  margin: 0 0 1vmin 0;
+  color: #fff;
+  font-size: 1rem;
+}
+
+.hour-chart, .day-chart {
+  display: flex;
+  align-items: end;
+  gap: 0.2vmin;
+  height: calc(100% - 2vmin);
+  padding: 0 1vmin;
+}
+
+.time-bar {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5vmin;
+  height: 100%;
+}
+
+.bar {
+  width: 100%;
+  background-color: #E92B4D;
+  border-radius: 2px 2px 0 0;
+  min-height: 2px;
+}
+
+.bar-label {
+  font-size: 0.6rem;
+  color: #666;
+}
+
+.streak-info {
+  height: calc(100% - 4vmin);
+  display: flex;
+  flex-direction: column;
+  gap: 2vmin;
+}
+
+.streak-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.streak-number {
+  color: #E92B4D;
+  font-size: 2.5rem;
+  font-weight: bold;
+}
+
+.streak-label {
+  color: #909090;
+  font-size: 0.8rem;
+}
+
+.streak-visualization {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.streak-calendar {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 0.3vmin;
+  margin-bottom: 1vmin;
+}
+
+.streak-day {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+}
+
+.day-dot {
+  width: 60%;
+  height: 60%;
+  border-radius: 50%;
+  background-color: #404040;
+}
+
+.streak-day.active .day-dot {
+  background-color: #E92B4D;
+}
+
+.streak-text {
+  text-align: center;
+  color: #909090;
+  font-size: 0.7rem;
+}
+
+/* Journey View */
+.journey-header {
+  margin-bottom: 2vmin;
+  padding-bottom: 1vmin;
+  border-bottom: 1px solid #404040;
+}
+
+.journey-header h1 {
+  margin: 0 0 0.5vmin 0;
+  font-size: 1.8rem;
+  color: #fff;
+}
+
+.journey-header p {
+  margin: 0;
+  color: #909090;
+  font-size: 0.9rem;
+}
+
+.journey-timeline {
+  background-color: #252626;
+  border-radius: 10px;
+  padding: 2vmin;
+  margin-bottom: 2vmin;
+  height: 40vh;
+  overflow-y: auto;
+}
+
+.timeline {
+  position: relative;
+  padding-left: 2vmin;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 1vmin;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background-color: #E92B4D;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 3vmin;
+  padding-left: 3vmin;
+}
+
+.timeline-marker {
+  position: absolute;
+  left: -1vmin;
+  top: 0.5vmin;
+  width: 1vmin;
+  height: 1vmin;
+  background-color: #E92B4D;
+  border-radius: 50%;
+  border: 2px solid #252626;
+}
+
+.timeline-content {
+  background-color: #1C1C1E;
+  border-radius: 8px;
+  padding: 1.5vmin;
+}
+
+.timeline-date {
+  color: #E92B4D;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.5vmin;
+}
+
+.timeline-stats {
+  display: flex;
+  gap: 2vmin;
+  margin-bottom: 0.5vmin;
+}
+
+.timeline-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.timeline-stat .stat-value {
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.timeline-stat .stat-label {
+  color: #666;
+  font-size: 0.7rem;
+}
+
+.timeline-genre {
+  color: #909090;
+  font-size: 0.8rem;
+}
+
+.journey-insights {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2vmin;
+}
+
+.evolution-card {
+  background-color: #252626;
+  border-radius: 10px;
+  padding: 2vmin;
+}
+
+.evolution-card h3 {
+  margin: 0 0 1vmin 0;
+  color: #fff;
+  font-size: 1.2rem;
+}
+
+.evolution-stats {
+  display: flex;
+  gap: 3vmin;
+  margin-bottom: 2vmin;
+}
+
+.evolution-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.evolution-number {
+  color: #E92B4D;
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+.evolution-label {
+  color: #909090;
+  font-size: 0.8rem;
+}
+
+.evolution-insight {
+  color: #fff;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  background-color: #1C1C1E;
+  border-radius: 6px;
+  padding: 1.5vmin;
+  border-left: 3px solid #E92B4D;
+}
+
+/* Loading and No Data States */
+.loading, .no-data {
   color: #666;
   font-style: italic;
   text-align: center;
   padding: 2vmin;
   font-size: 0.9rem;
+}
+
+.heatmap-loading, .timeline-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #666;
+  font-style: italic;
 }
 
 /* Scrollbar styling */
@@ -468,8 +1073,135 @@ body {
   background: #CF0B2E;
 }
 
-/* Fix for grid areas not fitting properly */
-.app-frame > * {
-  min-width: 0;
-  min-height: 0;
+/* Responsive Design */
+@media (max-width: 1200px) {
+  html {
+    font-size: 1.8vmin;
+  }
+  
+  .app-frame {
+    width: 95vw;
+    height: 95vh;
+  }
+  
+  .analytics-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+  }
+  
+  .heatmap-card {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  
+  .patterns-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+  }
+  
+  .discovery-insights {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 800px) {
+  .app-frame {
+    flex-direction: column;
+    width: 98vw;
+    height: 98vh;
+  }
+  
+  .side-bar {
+    width: 100%;
+    height: auto;
+    padding: 1vmin 0;
+    border-radius: 22px 22px 0 0;
+  }
+  
+  .buttons {
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 0 2vmin;
+  }
+  
+  .nav-btn {
+    width: auto;
+    padding: 1vmin 2vmin;
+    height: auto;
+  }
+  
+  .dashboard-grid {
+    grid-template:
+      "header" auto
+      "dates" auto
+      "dash" auto
+      "artists" auto
+      "songs" auto
+      "albums" auto
+      "genres" auto
+      "misc" auto /
+      1fr;
+    gap: 1vmin;
+  }
+  
+  .insight-summary, .discovery-summary {
+    flex-direction: column;
+    gap: 1vmin;
+  }
+  
+  .timeline-stats {
+    flex-direction: column;
+    gap: 1vmin;
+  }
+}
+
+/* Animation and Transitions */
+.heatmap-cell, .genre-progress, .bar {
+  transition: all 0.3s ease;
+}
+
+.nav-btn, .controls button {
+  transition: all 0.2s ease;
+}
+
+.mood-indicator:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.skip-item:hover, .recommendation-item:hover {
+  background-color: #2A2A2C;
+}
+
+.timeline-item:hover .timeline-content {
+  background-color: #212123;
+}
+
+/* Focus States for Accessibility */
+.nav-btn:focus,
+.controls button:focus,
+select:focus {
+  outline: 2px solid #E92B4D;
+  outline-offset: 2px;
+}
+
+/* Print Styles */
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+  
+  .app-frame {
+    background: white;
+    border: 1px solid black;
+  }
+  
+  .side-bar {
+    background: #f0f0f0;
+  }
+  
+  .main-dash, .artist-card, .songs-card, .albums-card, .genre-card {
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+  }
 }
