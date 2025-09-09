@@ -1,94 +1,437 @@
+@font-face {
+  font-family: "SF Pro";
+  font-weight: 400;
+  font-style: normal;
+}
+
+html {
+  font-family: "SF Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 2vmin;
+  background-color: #878787;
+  color: #fff;
+  margin: 0;
+  padding: 0;
+}
 
 body {
-  font-family: "SF Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   margin: 0;
-  padding: 20px;
-  background-color: #1C1C1E;
-  color: #fff;
-}
-
-.app-container {
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.header {
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
-  margin-bottom: 30px;
 }
 
-.header h1 {
-  color: #CF0B2E;
-  margin: 0;
+.app-frame {
+  display: grid;
+  grid-template:
+    "sidebar header dates" auto
+    "sidebar dash dash" auto
+    "sidebar artists songs" 1fr
+    "sidebar albums genres" 1fr
+    "sidebar albums misc" auto /
+    20vmin 1fr 1fr; 
+  gap: 2vmin;
+  justify-self: center;
+  align-self: center;
+  height: 90vmin;
+  width: 90vmin;
+  background-color: #1C1C1E;
+  border-radius: 25px;
+  border: solid #000 3px;
+  padding: 2vmin;
+  box-sizing: border-box;
 }
 
-#scan-btn {
+.side-bar {
+  grid-area: sidebar;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 20vmin;
+  height: inherit;
   background-color: #CF0B2E;
-  color: white;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 5px;
-  cursor: pointer;
-  font-size: 14px;
+  border-radius: 22px;
+  margin-top: 0;
 }
 
-#scan-btn:hover {
+.buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 10vmin;
+  gap: 3vmin;
+}
+
+.selected {
+  background-color: #940a24 !important;
+  width: 17vmin;
+  height: 4vmin;
+  font-weight: 600;
+  transition: transform 0.2s ease;
+  font-size: 1rem;
+}
+
+.side-bar button:hover {
+  transform: translateY(1px);
   background-color: #940a24;
 }
 
-#scan-btn:disabled {
+.side-bar button {
+  background-color: #00000000;
+  border: none;
+  cursor: pointer;
+  color: #fff;
+  text-align: center;
+  border-radius: 6px;
+  width: 17vmin;
+  height: 4vmin;
+  transition: transform 0.2s ease;
+  font-size: 1rem;
+}
+
+.heads {
+  grid-area: header;
+  margin-left: 0;
+  margin-top: 0;
+  height: 2vmin;
+}
+
+.heads h1 {
+  font-weight: 400;
+  margin: 0;
+}
+
+.dates-bar {
+  grid-area: dates;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #CF0B2E;
+  width: 20vmin;
+  height: 4vmin;
+  margin-top: 4vmin;
+  margin-left: 7vmin;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.dates-bar select {
+  background-color: transparent;
+  border: none;
+  color: #fff;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.dates-bar select option {
+  background-color: #CF0B2E;
+  color: #fff;
+}
+
+.main-dash {
+  grid-area: dash;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  background-color: #252626;
+  width: 66vmin;
+  height: 15vmin;
+  border-radius: 10px;
+}
+
+.minutes-top, .artist-top, .album-top, .genre-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.min-head {
+  color: #E92B4D;
+  font-size: 2.5rem;
+  font-weight: bold;
+}
+
+.min-value {
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.artist-head, .album-head, .genre-head {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.artist-value, .album-value, .genre-value {
+  text-align: center;
+  font-size: 0.8rem;
+  color: #E92B4D;
+}
+
+.artist-card {
+  grid-area: artists;
+  background-color: #252626;
+  width: 35vmin;
+  height: 28vmin;
+  border-radius: 10px;
+  padding: 1vmin;
+  box-sizing: border-box;
+}
+
+.a-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 3vmin;
+  margin-top: 1vmin;
+}
+
+.a-card-name {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.artist-list {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9rem;
+  color: #909090;
+  margin-left: 2vmin;
+  margin-top: 2vmin;
+  gap: 1vmin;
+  max-height: 20vmin;
+  overflow-y: auto;
+}
+
+.songs-card {
+  grid-area: songs;
+  background-color: #252626;
+  width: 29vmin;
+  height: 28vmin;
+  border-radius: 10px;
+  padding: 1vmin;
+  box-sizing: border-box;
+}
+
+.s-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1vmin;
+}
+
+.s-card-name {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.song-list {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.8rem;
+  color: #909090;
+  margin-left: 2vmin;
+  margin-top: 1.5vmin;
+  gap: 1vmin;
+  max-height: 20vmin;
+  overflow-y: auto;
+}
+
+.albums-card {
+  grid-area: albums;
+  background-color: #252626;
+  width: 35vmin;
+  height: 30vmin;
+  border-radius: 10px;
+  padding: 1vmin;
+  box-sizing: border-box;
+}
+
+.al-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 3vmin;
+  margin-top: 1vmin;
+}
+
+.al-card-name {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.library-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 2vmin;
+  margin-top: 3vmin;
+  margin-left: 3vmin;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 2vmin;
+}
+
+.stat-number {
+  color: #E92B4D;
+  font-size: 1.5rem;
+  font-weight: bold;
+  min-width: 4vmin;
+}
+
+.stat-label {
+  color: #909090;
+  font-size: 0.9rem;
+}
+
+.genre-card {
+  grid-area: genres;
+  background-color: #252626;
+  width: 29vmin;
+  height: 26vmin;
+  border-radius: 10px;
+  padding: 1vmin;
+  box-sizing: border-box;
+}
+
+.g-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 3vmin;
+  margin-top: 1vmin;
+}
+
+.g-card-name {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.genre-list {
+  margin-top: 2vmin;
+  margin-left: 2vmin;
+  margin-right: 2vmin;
+}
+
+.genre-item {
+  margin-bottom: 1.5vmin;
+}
+
+.genre-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5vmin;
+  font-size: 0.8rem;
+}
+
+.genre-name {
+  color: #fff;
+}
+
+.genre-percentage {
+  color: #E92B4D;
+}
+
+.genre-bar {
+  height: 0.3vmin;
+  background-color: #404040;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.genre-progress {
+  height: 100%;
+  background-color: #E92B4D;
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.misc-card {
+  grid-area: misc;
+  background-color: #252626;
+  width: 29vmin;
+  height: 10vmin;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1vmin;
+  align-items: center;
+}
+
+.controls button {
+  background-color: #CF0B2E;
+  color: white;
+  border: none;
+  padding: 1vmin 2vmin;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: background-color 0.2s ease;
+}
+
+.controls button:hover {
+  background-color: #940a24;
+}
+
+.controls button:disabled {
   background-color: #666;
   cursor: not-allowed;
 }
 
-.stats-container {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 20px;
-  margin-bottom: 30px;
-}
-
-.stat-card {
-  background-color: #252626;
-  padding: 20px;
-  border-radius: 10px;
-  text-align: center;
-}
-
-.stat-number {
-  font-size: 2.5em;
-  font-weight: bold;
-  color: #CF0B2E;
-}
-
-.stat-label {
-  font-size: 0.9em;
-  color: #999;
-  margin-top: 5px;
-}
-
-.tracks-container h2 {
-  margin-bottom: 20px;
-}
-
-.track-item {
-  background-color: #252626;
-  padding: 15px;
-  margin-bottom: 10px;
-  border-radius: 5px;
-  display: grid;
-  grid-template-columns: 1fr 150px 150px;
-  gap: 15px;
+.listing {
+  display: flex;
+  gap: 1vmin;
   align-items: center;
 }
 
-.track-title {
-  font-weight: bold;
+.position {
+  min-width: 1.5vmin;
+  color: #666;
 }
 
-.track-artist, .track-album {
-  color: #999;
-  font-size: 0.9em;
+.name {
+  flex: 1;
+}
+
+.time {
+  color: #E92B4D;
+  font-size: 0.7rem;
+  min-width: 4vmin;
+  text-align: right;
+}
+
+.loading {
+  color: #666;
+  font-style: italic;
+  text-align: center;
+  padding: 2vmin;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 0.3vmin;
+}
+
+::-webkit-scrollbar-track {
+  background: #404040;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #E92B4D;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #CF0B2E;
 }
