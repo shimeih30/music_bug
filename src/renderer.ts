@@ -1,3 +1,4 @@
+// src/renderer.ts - Fixed TypeScript errors
 import './index.css';
 
 interface Track {
@@ -60,6 +61,11 @@ interface DetailedStats {
     playTime: number;
     trackCount: number;
   }>;
+  listeningPatterns: {
+    byHour: number[];
+    byDayOfWeek: number[];
+    byMonth: number[];
+  };
   genres: Array<{
     name: string;
     playTime: number;
@@ -510,7 +516,7 @@ class MusicTrackerApp {
     // Update streak info
     document.getElementById('longest-streak')!.textContent = this.currentStats.listeningStreaks.longestStreak.toString();
     
-    // Render time-based charts
+    // Render time-based charts - Fixed the type errors here
     this.renderTimePatterns();
     
     // Render streak visualization
@@ -612,6 +618,7 @@ class MusicTrackerApp {
   }
 
   private renderTimePatterns() {
+    // Fixed: Added proper type annotations for the parameters
     const patterns = this.currentStats?.listeningPatterns;
     if (!patterns) return;
 
@@ -619,7 +626,7 @@ class MusicTrackerApp {
     const hourChart = document.getElementById('hour-chart')!;
     const maxHour = Math.max(...patterns.byHour);
     
-    hourChart.innerHTML = patterns.byHour.map((minutes, hour) => {
+    hourChart.innerHTML = patterns.byHour.map((minutes: number, hour: number) => {
       const height = maxHour > 0 ? (minutes / maxHour) * 100 : 0;
       return `
         <div class="time-bar">
@@ -634,7 +641,7 @@ class MusicTrackerApp {
     const maxDay = Math.max(...patterns.byDayOfWeek);
     const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     
-    dayChart.innerHTML = patterns.byDayOfWeek.map((minutes, day) => {
+    dayChart.innerHTML = patterns.byDayOfWeek.map((minutes: number, day: number) => {
       const height = maxDay > 0 ? (minutes / maxDay) * 100 : 0;
       return `
         <div class="time-bar">
