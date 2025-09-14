@@ -1,3 +1,4 @@
+// src/index.ts - Enhanced main process with Phase 4 & 5 features
 import { app, BrowserWindow, ipcMain } from 'electron';
 import { Database } from './database/db';
 import { MusicScanner } from './services/music-scanner';

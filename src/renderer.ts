@@ -212,21 +212,10 @@ class MusicTrackerApp {
         
         <div class="albums-card">
           <div class="al-card-top">
-            <div class="al-card-name">Your Library</div>
+            <div class="al-card-name">Top Albums</div>
           </div>
           <div class="library-stats" id="library-stats">
-            <div class="stat-item">
-              <span class="stat-number" id="total-tracks">0</span>
-              <span class="stat-label">Tracks</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-number" id="total-artists">0</span>
-              <span class="stat-label">Artists</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-number" id="total-albums">0</span>
-              <span class="stat-label">Albums</span>
-            </div>
+            <div class="loading">Loading...</div>
           </div>
         </div>
         

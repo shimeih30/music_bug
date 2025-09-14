@@ -1,3 +1,4 @@
+// src/services/analytics-engine.ts - Enhanced with Phase 4 & 5 features
 import { Database } from '../database/db';
 import { Track, PlayEvent } from '../types';
 
@@ -57,6 +58,12 @@ export interface DetailedStats {
     playTime: number;
     trackCount: number;
   }>;
+  topAlbums: Array<{
+  name: string;
+  artist: string;
+  playTime: number;
+  trackCount: number;
+}>;
   listeningPatterns: {
     byHour: number[];
     byDayOfWeek: number[];
@@ -103,6 +110,7 @@ export class AnalyticsEngine {
       topGenre: this.getTopGenre(playEvents, trackMap),
       topTracks: this.getTopTracks(playEvents, trackMap, 10),
       topArtists: this.getTopArtists(playEvents, trackMap, 10),
+      topAlbums: this.getTopAlbums(playEvents, trackMap, 10),
       listeningPatterns: this.analyzeListeningPatterns(playEvents),
       genres: this.analyzeGenres(playEvents, trackMap),
       // Phase 4: Advanced Analytics
@@ -236,6 +244,36 @@ export class AnalyticsEngine {
       .sort((a, b) => b.playTime - a.playTime)
       .slice(0, limit);
   }
+  
+private getTopAlbums(playEvents: PlayEvent[], trackMap: Map<string, Track>, limit: number = 10) {
+  const albumStats = new Map<string, { artist: string; playTime: number; trackCount: number }>();
+  
+  playEvents.forEach(event => {
+    const track = trackMap.get(event.trackId);
+    if (track) {
+      const albumKey = `${track.album}|${track.artist}`;
+      const current = albumStats.get(albumKey) || { 
+        artist: track.artist, 
+        playTime: 0, 
+        trackCount: 0 
+      };
+      current.playTime += event.durationPlayed;
+      current.trackCount++;
+      albumStats.set(albumKey, current);
+    }
+  });
+
+  return Array.from(albumStats.entries())
+    .map(([albumKey, stats]) => ({
+      name: albumKey.split('|')[0],
+      artist: stats.artist,
+      playTime: stats.playTime,
+      trackCount: stats.trackCount
+    }))
+    .sort((a, b) => b.playTime - a.playTime)
+    .slice(0, limit);
+}
+
 
   private analyzeListeningPatterns(playEvents: PlayEvent[]) {
     const byHour = new Array(24).fill(0);
